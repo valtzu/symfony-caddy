@@ -1,0 +1,10 @@
+services:
+  app:
+    userns_mode: "keep-id:uid=1000,gid=1000"
+    build:
+      context: .
+      dockerfile: Containerfile
+    ports:
+      - "8080:8080"
+    volumes:
+      - .:/app
