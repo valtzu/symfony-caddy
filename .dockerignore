@@ -1,0 +1,10 @@
+/.idea
+/.git
+/.env*.local
+/compose.yaml
+/Containerfile
+/.dockerignore
+/.editorconfig
+/var
+/vendor
+/assets/vendor
