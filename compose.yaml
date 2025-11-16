@@ -8,3 +8,46 @@ services:
       - "8080:8080"
     volumes:
       - .:/app
+    environment:
+      CADDY_GLOBAL_OPTIONS: |
+        servers {
+          trusted_proxies static private_ranges
+        }
+        log {
+          format filter {
+            wrap json {
+              message_key message
+              time_key time
+              time_format iso8601
+            }
+          }
+        }
+      CADDY_SERVER_EXTRA_DIRECTIVES: |
+        log caddy {
+          format append {
+            fields {
+              channel "http"
+            }
+            wrap filter {
+              fields {
+                request>remote_ip delete
+                request>remote_port delete
+                request>proto delete
+                request>headers delete
+                request>uri query {
+                  replace api-key REDACTED
+                  replace access_token REDACTED
+                }
+                resp_headers delete
+                bytes_read delete
+                user_id delete
+                request>client_ip rename ipAddress
+              }
+              wrap json {
+                message_key message
+                time_key time
+                time_format iso8601
+              }
+            }
+          }
+        }
